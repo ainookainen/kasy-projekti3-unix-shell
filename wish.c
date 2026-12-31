@@ -74,6 +74,13 @@ void runProgram(char *args[])
 
 int main(int argc, char *argv[])
 {
+    // batch mode not implemented so the shell takes no arguments
+    if (argc > 1)
+    {
+        printError("wish: batch mode not supported\n");
+        exit(1);
+    }
+
     char *line = NULL;      // buffer for one line
     size_t buffer_size = 0; // size of abovementioned buffer
 
